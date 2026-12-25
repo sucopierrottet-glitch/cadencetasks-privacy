@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CadenceTasks — Privacy, Terms, Security &amp; Support</title>
+  <style>
+    :root { --blue: #0052cc; --bg: #f4f5f7; --card: #ffffff; --text: #172b4d; --subtle: #5e6c84; --border: #dfe1e6; --green: #00875a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--blue); color: #fff; padding: 36px 20px; text-align: center; }
+    header h1 { margin: 0 0 8px; font-size: 28px; }
+    header p { margin: 0; opacity: 0.92; font-size: 16px; }
+    main { max-width: 820px; margin: 28px auto; padding: 0 16px 48px; }
+    .badge { display: inline-block; background: var(--green); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 3px; margin-top: 12px; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 24px; }
+    nav a { background: var(--card); border: 1px solid var(--border); padding: 8px 14px; border-radius: 4px; color: var(--blue); text-decoration: none; font-weight: 600; font-size: 14px; }
+    nav a:hover { background: #deebff; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 24px; margin-bottom: 20px; }
+    h2 { margin-top: 0; color: var(--blue); font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    ul { padding-left: 20px; }
+    footer { text-align: center; color: var(--subtle); font-size: 13px; padding: 20px; }
+    a { color: var(--blue); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CadenceTasks — Recurring Tasks for Jira Cloud</h1>
+    <p>Published by <strong>SimpleApps</strong> · Zero-egress Atlassian Forge App</p>
+    <span class="badge">Runs on Atlassian Eligible · Zero External Servers</span>
+  </header>
+
+  <main>
+    <nav>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#security">Security &amp; Data Residency</a>
+      <a href="#terms">Terms of Use (EULA)</a>
+      <a href="#support">Support &amp; SLA</a>
+    </nav>
+
+    <section id="privacy">
+      <h2>Privacy Policy</h2>
+      <p><strong>Effective date:</strong> December 25, 2026</p>
+      <p>CadenceTasks ("the App"), developed by SimpleApps, is built 100% natively on Atlassian Forge. <strong>We do not operate external servers, do not transmit customer data outside Atlassian Cloud, and do not sell, rent, or share any data with third parties.</strong></p>
+      <h3>Data Processed &amp; Stored</h3>
+      <ul>
+        <li><strong>Rule Configurations:</strong> Project ID/key, rule name, schedule (frequency, time, IANA timezone), and issue templates (summary, description, priority, labels, subtask templates, optional sprint board ID).</li>
+        <li><strong>User Identifiers (Optional):</strong> Atlassian <code>accountId</code> and display name if a user explicitly configures an Assignee or Reporter on a recurring task template, or records who created a rule.</li>
+        <li><strong>Execution Audit Logs:</strong> Timestamp, duration, trigger type (manual/scheduled), status, created Jira issue keys, sprint name, and diagnostic warnings or errors.</li>
+      </ul>
+      <h3>Where Data Lives &amp; Retention</h3>
+      <ul>
+        <li>All data is stored exclusively inside <strong>Atlassian Forge Storage (KVS)</strong> within the customer's Atlassian Cloud boundary.</li>
+        <li><strong>Execution logs</strong> automatically expire after <strong>90 days</strong> via Forge TTL (and can be cleared anytime from the <em>Execution History</em> tab).</li>
+        <li><strong>Idempotency locks</strong> automatically expire after <strong>15 minutes</strong>.</li>
+        <li><strong>Rule configurations</strong> persist until deleted by a project user or until the app is uninstalled from the Jira site.</li>
+      </ul>
+      <h3>Data Rights &amp; Contact</h3>
+      <p>To request assistance regarding data handling, deletion, or privacy inquiries, email <a href="mailto:simpleappspg@gmail.com">simpleappspg@gmail.com</a>.</p>
+    </section>
+
+    <section id="security">
+      <h2>Security &amp; Data Residency</h2>
+      <ul>
+        <li><strong>Zero Outbound Egress:</strong> The App declares zero <code>permissions.external</code> domains in its Forge manifest.</li>
+        <li><strong>Atlassian-Hosted Compute:</strong> All runtime logic runs inside Atlassian Forge (<code>nodejs22.x</code>) sandboxed serverless functions.</li>
+        <li><strong>Least-Privilege Permission Checks:</strong> Interactive mutations verify <code>BROWSE_PROJECTS</code> and <code>CREATE_ISSUES</code> for the calling user before reading, editing, deleting, or executing rules.</li>
+        <li><strong>Requested Jira Scopes:</strong> <code>storage:app</code>, <code>read:jira-work</code>, <code>write:jira-work</code>, <code>read:jira-user</code>, <code>read:project:jira</code>, <code>read:board-scope:jira-software</code>, <code>read:sprint:jira-software</code>, and <code>write:sprint:jira-software</code>.</li>
+        <li><strong>Idempotency Protection:</strong> Atomic Forge KVS locks prevent duplicate Jira issues when scheduled triggers overlap.</li>
+        <li><strong>Vulnerability Reporting:</strong> Report any suspected security issue to <a href="mailto:simpleappspg@gmail.com">simpleappspg@gmail.com</a>.</li>
+      </ul>
+    </section>
+
+    <section id="terms">
+      <h2>Terms of Use (EULA)</h2>
+      <p><strong>Effective date:</strong> December 25, 2026</p>
+      <p>By installing or using CadenceTasks on Jira Cloud, you agree to these terms:</p>
+      <ul>
+        <li><strong>License:</strong> SimpleApps grants a non-exclusive, revocable license to use the App on your Atlassian Cloud site in accordance with your active Atlassian Marketplace subscription tier.</li>
+        <li><strong>Acceptable Use:</strong> You are responsible for the recurring task rules, templates, and Jira permissions configured within your site.</li>
+        <li><strong>Availability &amp; Third-Party Platforms:</strong> Because the App runs strictly on Atlassian Forge, uptime depends on Atlassian Cloud infrastructure and Forge platform limits (such as 5-minute scheduled trigger intervals).</li>
+        <li><strong>Warranty &amp; Liability:</strong> The App is provided "as is" without warranties of any kind. To the maximum extent permitted by law, SimpleApps is not liable for indirect, incidental, or consequential damages resulting from use of the App.</li>
+        <li><strong>Billing &amp; Refunds:</strong> All billing, trials, upgrades, cancellations, and refunds are governed by the Atlassian Marketplace Terms of Use.</li>
+        <li><strong>Updates:</strong> We may update these policies as platform requirements evolve; the latest effective date will always appear on this page.</li>
+      </ul>
+    </section>
+
+    <section id="support">
+      <h2>Support &amp; SLA</h2>
+      <p>Need help setting up recurring tasks, DST timezones, subtasks, or active sprint assignment?</p>
+      <ul>
+        <li><strong>Email Support:</strong> <a href="mailto:simpleappspg@gmail.com">simpleappspg@gmail.com</a></li>
+        <li><strong>Response SLA:</strong> Within <strong>24 business hours</strong> (Monday–Friday, GMT-5).</li>
+        <li><strong>Tip:</strong> When reporting an issue, please include your Jira project type (Company-managed or Team-managed) and any message shown in the <em>Execution History</em> tab.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 SimpleApps · CadenceTasks for Jira Cloud · <a href="mailto:simpleappspg@gmail.com">simpleappspg@gmail.com</a>
+  </footer>
+</body>
+</html>
